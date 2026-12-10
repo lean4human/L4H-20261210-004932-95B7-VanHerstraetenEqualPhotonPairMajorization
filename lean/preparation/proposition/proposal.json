@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\qquad\\text{for every integer } k\\ge9\\text{ and every }0\\le\\lambda<1.",
+      "id": "parameter-range",
+      "lean_fragment": "∀ (k : ℕ) (lam : ℝ), 9 ≤ k → 0 ≤ lam → lam < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\hat\\sigma^{k,k}_\\lambda$ be the reduced single-mode state obtained by adding $k$ photons to each mode of a two-mode squeezed vacuum, normalizing the resulting pure state and tracing out one mode. Its eigenvalue probabilities, indexed by Schmidt index $n$, are given in Appendix D by\n\n$$\nq_n^{(kk)}(\\lambda)=\\frac{\\lambda^n\\binom{n+k}{k}^2}{N_{kk}(\\lambda)},\\qquad\nN_{kk}(\\lambda)=\\sum_{n=0}^{\\infty}\\lambda^n\\binom{n+k}{k}^2.\n$$",
+      "id": "schmidt-spectrum",
+      "lean_fragment": "noncomputable def photonPairWeight (k : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=\n  lam ^ n * ((n + k).choose k : ℝ) ^ 2\n\nnoncomputable def photonPairNormalization (k : ℕ) (lam : ℝ) : ℝ :=\n  ∑' n : ℕ, photonPairWeight k lam n\n\n/-- Schmidt probabilities for adding k photons to each mode of the TMSV. -/\nnoncomputable def photonPairSpectrum (k : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=\n  photonPairWeight k lam n / photonPairNormalization k lam",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All spectra and matrix sums are on the full countable index set. The probability vectors have nonnegative entries and sum to one.",
+      "id": "probability-normalization",
+      "lean_fragment": "(∀ n : ℕ, 0 ≤ p n) ∧ HasSum p 1 ∧\n  (∀ n : ℕ, 0 ≤ q n) ∧ HasSum q 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a column-stochastic matrix $D$ on the nonnegative integers satisfying",
+      "id": "matrix-entries",
+      "lean_fragment": "∃ D : ℕ → ℕ → ℝ,\n    (∀ i j : ℕ, 0 ≤ D i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a column-stochastic matrix has $D_{ij}\\ge0$, $\\sum_{i=0}^{\\infty}D_{ij}=1$ for each $j$, and $\\sum_{j=0}^{\\infty}D_{ij}\\le1$ for each $i$.",
+      "id": "matrix-sums",
+      "lean_fragment": "(∀ j : ℕ, HasSum (fun i : ℕ => D i j) 1) ∧\n    (∀ i : ℕ, ∃ r : ℝ, HasSum (fun j : ℕ => D i j) r ∧ r ≤ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q_i^{(kk)}(\\lambda)=\\sum_{j=0}^{\\infty}D_{ij}q_j^{(11)}(\\lambda)\n\\qquad(i\\in\\mathbb N).",
+      "id": "matrix-action-and-direction",
+      "lean_fragment": "(∀ i : ℕ, HasSum (fun j : ℕ => D i j * p j) (q i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $\\lambda=0$ both spectra are the point mass at index zero, using $\\lambda^0=1$.",
+      "id": "zero-squeezing",
+      "lean_fragment": "lam ^ n * ((n + k).choose k : ℝ) ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-513ac4d6c05b75467b3c1930f14b67b6ae204c49",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the Appendix D Schmidt probabilities as real sequences and makes normalization and each infinite stochastic-matrix sum explicit.",
+      "credit": "Van Herstraeten, Cerf, Guha and Gagatsos conjecture the extension to k ≥ 9 in the abstract and Section V. TrureTuring’s fixed result proves the coefficient theorem of Appendix D, which supports the mathematical implication recorded there. The full spectral statement still needs its Lean bridge.",
+      "motivation": "The conjecture compares entanglement, in the sense of the paper’s spectral majorization relation, for symmetric addition of at least nine photons per mode versus one photon per mode at a common squeezing.",
+      "statement": "Let $\\hat\\sigma^{k,k}_\\lambda$ be the reduced single-mode state obtained by adding $k$ photons to each mode of a two-mode squeezed vacuum, normalizing the resulting pure state and tracing out one mode. Its eigenvalue probabilities, indexed by Schmidt index $n$, are given in Appendix D by\n\n$$\nq_n^{(kk)}(\\lambda)=\\frac{\\lambda^n\\binom{n+k}{k}^2}{N_{kk}(\\lambda)},\\qquad\nN_{kk}(\\lambda)=\\sum_{n=0}^{\\infty}\\lambda^n\\binom{n+k}{k}^2.\n$$\n\nProve the conjectured majorization relation\n\n$$\n\\hat\\sigma^{k,k}_\\lambda\\prec\\hat\\sigma^{1,1}_\\lambda\n\\qquad\\text{for every integer } k\\ge9\\text{ and every }0\\le\\lambda<1.\n$$\n\nEquivalently, prove that for each such $k$ and $\\lambda$ there exists a column-stochastic matrix $D$ on the nonnegative integers satisfying\n\n$$\nq_i^{(kk)}(\\lambda)=\\sum_{j=0}^{\\infty}D_{ij}q_j^{(11)}(\\lambda)\n\\qquad(i\\in\\mathbb N).\n$$",
+      "title": "Van Herstraeten–Cerf–Guha–Gagatsos conjecture on majorization after equal photon addition to both modes"
+    },
+    "zh": {
+      "contribution": "冻结目标将附录 D 的 Schmidt 概率写成实数序列，并明确要求两个谱归一化以及无限矩阵的行和、列和和逐行作用收敛。",
+      "credit": "Van Herstraeten、Cerf、Guha 与 Gagatsos 在摘要和第 V 节提出对 k≥9 的推广。TrureTuring 的固定声明证明附录 D 的系数命题，并为该附录说明的数学蕴含提供依据。完整的谱主序定理仍需 Lean 桥接。",
+      "motivation": "在同一压缩参数下，比较每个模式各添加至少九个光子的态与每个模式各添加一个光子的态在谱主序意义上的纠缠。",
+      "statement": "设 $\\hat\\sigma^{k,k}_\\lambda$ 为对双模压缩真空的两个模式各添加 $k$ 个光子、将所得纯态归一化后，对其中一个模式取偏迹得到的单模约化态。附录 D 给出的本征值概率按 Schmidt 下标 $n$ 编号，为\n\n$$\nq_n^{(kk)}(\\lambda)=\\frac{\\lambda^n\\binom{n+k}{k}^2}{N_{kk}(\\lambda)},\\qquad\nN_{kk}(\\lambda)=\\sum_{n=0}^{\\infty}\\lambda^n\\binom{n+k}{k}^2.\n$$\n\n证明作者猜想的主序关系\n\n$$\n\\hat\\sigma^{k,k}_\\lambda\\prec\\hat\\sigma^{1,1}_\\lambda\n\\qquad\\text{对所有整数 } k\\ge9\\text{ 及所有 }0\\le\\lambda<1.\n$$\n\n等价地，证明对每组这样的 $k$ 与 $\\lambda$，都存在一个以非负整数为行列下标的列随机矩阵 $D$，满足\n\n$$\nq_i^{(kk)}(\\lambda)=\\sum_{j=0}^{\\infty}D_{ij}q_j^{(11)}(\\lambda)\n\\qquad(i\\in\\mathbb N).\n$$",
+      "title": "Van Herstraeten、Cerf、Guha 与 Gagatsos 的双模等量光子添加主序猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-004932-95B7-VanHerstraetenEqualPhotonPairMajorization",
+  "review_scope": {
+    "boundary_cases": "The threshold k = 9 is included. At zero squeezing both spectra are the point mass at Schmidt index zero, so the identity matrix witnesses the relation. The upper endpoint lam = 1 is excluded.",
+    "correspondence": {
+      "conclusion": "Both spectra must be probability sequences and a nonnegative countable matrix with column sums one and row sums at most one must send the one-photon spectrum to the k-photon spectrum.",
+      "correspondence": "The definitions photonPairWeight, photonPairNormalization and photonPairSpectrum mirror Eq. (D2). In photonPairMajorizes the first argument is the input, HasSum expresses convergence, and wishpool_target_prop specializes the arguments to one and k.",
+      "definitions": "Section II Eq. (3) gives normalized filtration and reduction, Appendix D Eq. (D2) gives the spectral series, and Section I characterizes infinite majorization by a nonnegative column-stochastic matrix.",
+      "hypotheses": "Symmetric ideal photon addition uses the same k in both modes. The comparison holds at one common real lam from zero inclusive to one exclusive, with the natural number k at least nine.",
+      "reviewer": "site-review-bA5RlzyBfb8IYGnjruEm9c6drAgN3E6I12dqzMvR8vs",
+      "scope": "The registered proposition covers the symmetric comparison to one photon per mode. The particular shifted-column matrix, the coefficient question, and the other state comparisons discussed in Section V have separate scopes.",
+      "source_statement": "The abstract and Section V of arXiv:2312.02066v2 conjecture that the one-photon-per-mode reduced spectrum majorizes the k-photon-per-mode spectrum for every k at least nine."
+    },
+    "dependencies": "The target imports Mathlib for natural binomials, real arithmetic and infinite sums. The pinned TrureTuring file is support for a mathematical implication from the stronger coefficient claim and is absent from the target imports.",
+    "domains": "Natural numbers index photons and both dimensions of the matrix. The real parameter lam varies over [0,1), and the probability and matrix entries are real numbers.",
+    "nonvacuity": "The admissible range includes positive values such as k = 9 and lam = 1/2. The binomial series have positive zeroth term and converge for each admitted lam, giving normalized spectra.",
+    "preparer": "site-publication-513ac4d6c05b75467b3c1930f14b67b6ae204c49",
+    "reviewer": "site-review-bA5RlzyBfb8IYGnjruEm9c6drAgN3E6I12dqzMvR8vs",
+    "source_sha256": "e7e4c19d7b375a25bed850b4015a70f56059cfbf7b6da07e972bc301c679a361",
+    "target_digest": "7d9f26513ea62514b0d36c3f73c3cfd5b43d69b093630c47c28ecd283cfae204"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zacharie Van Herstraeten",
+      "Nicolas J. Cerf",
+      "Saikat Guha",
+      "Christos N. Gagatsos"
+    ],
+    "locator": "Section V, p. 11, right column, paragraph beginning “In the same spirit”, and abstract, p. 1. Appendix D, pp. 14–15, Eqs. (D1)–(D11) and final paragraph.",
+    "path": "README.md",
+    "prior_credit": "The authors prove the comparison for 2 ≤ k ≤ 8 and conjecture it for all k ≥ 9. Appendix D derives the conjectured comparison from the stronger coefficient-nonnegativity conjecture. The fixed TrureTuring declaration PhotonAddedMajorizationCoefficients.result proves existence and nonnegativity of those coefficients for every k ≥ 2. The normalization, convergence, and stochastic-matrix argument provide the mathematical deduction. A complete Lean proof of the state comparison is not supplied by that declaration.",
+    "revision": "513ac4d6c05b75467b3c1930f14b67b6ae204c49",
+    "sha256": "e7e4c19d7b375a25bed850b4015a70f56059cfbf7b6da07e972bc301c679a361"
+  },
+  "source_digest": "e7e4c19d7b375a25bed850b4015a70f56059cfbf7b6da07e972bc301c679a361",
+  "sources": {
+    "README.md": {
+      "sha256": "e7e4c19d7b375a25bed850b4015a70f56059cfbf7b6da07e972bc301c679a361"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The unnormalized Schmidt probability from Appendix D, Eq. (D2). -/\nnoncomputable def photonPairWeight (k : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=\n  lam ^ n * ((n + k).choose k : ℝ) ^ 2\n\nnoncomputable def photonPairNormalization (k : ℕ) (lam : ℝ) : ℝ :=\n  ∑' n : ℕ, photonPairWeight k lam n\n\n/-- Schmidt probabilities for adding k photons to each mode of the TMSV. -/\nnoncomputable def photonPairSpectrum (k : ℕ) (lam : ℝ) (n : ℕ) : ℝ :=\n  photonPairWeight k lam n / photonPairNormalization k lam\n\n/-- Infinite probability-vector majorization in Section I of arXiv:2312.02066v2.\n    The column-stochastic matrix acts on p and produces q. -/\ndef photonPairMajorizes (p q : ℕ → ℝ) : Prop :=\n  (∀ n : ℕ, 0 ≤ p n) ∧ HasSum p 1 ∧\n  (∀ n : ℕ, 0 ≤ q n) ∧ HasSum q 1 ∧\n  ∃ D : ℕ → ℕ → ℝ,\n    (∀ i j : ℕ, 0 ≤ D i j) ∧\n    (∀ j : ℕ, HasSum (fun i : ℕ => D i j) 1) ∧\n    (∀ i : ℕ, ∃ r : ℝ, HasSum (fun j : ℕ => D i j) r ∧ r ≤ 1) ∧\n    (∀ i : ℕ, HasSum (fun j : ℕ => D i j * p j) (q i))\n\n/-- The conjectured comparison in Section V, extending k = 2, …, 8 to k ≥ 9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (lam : ℝ), 9 ≤ k → 0 ≤ lam → lam < 1 →\n    photonPairMajorizes (photonPairSpectrum 1 lam) (photonPairSpectrum k lam)\n",
+    "state": "preparing",
+    "target_digest": "7d9f26513ea62514b0d36c3f73c3cfd5b43d69b093630c47c28ecd283cfae204"
+  },
+  "target_id": "proposition"
+}
