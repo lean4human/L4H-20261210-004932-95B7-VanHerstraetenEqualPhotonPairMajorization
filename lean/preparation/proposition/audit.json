@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypotheses include k = 9 and lam = 0. The strict upper bound excludes lam = 1, where the binomial-weight series diverges.",
+      "clause": "parameter-range",
+      "conclusion": "The target imposes the comparison for each admissible pair and feeds the same real lam to the two spectra in the final application.",
+      "definitions": "The squeezing value lam represents tanh squared of the nonnegative real r in Section II. The image of this map on finite r is exactly [0,1).",
+      "dependencies": "The domain comes from Section II and the abstract. The Lean target uses natural numbers, real order and implications from Mathlib.",
+      "hypotheses": "The antecedents are the lower bound nine on k and the closed lower and open upper endpoints for lam. Integers at least nine correspond to those naturals.",
+      "nonvacuity": "For example k = 9 and lam = 1/2 satisfy all guards and give a positive-squeezing instance of the conjecture.",
+      "quantifiers": "Each natural number k at least nine and each real lam in the stated interval are universally quantified before the matrix is sought.",
+      "scope_and_credit": "The admissible comparison is exactly the extension conjectured by Van Herstraeten, Cerf, Guha and Gagatsos in the abstract and Section V.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth weight is one because choose(k,k) = 1 and the zeroth power equals one. For lam = 0 it is the only nonzero weight.",
+      "clause": "schmidt-spectrum",
+      "conclusion": "Dividing the weight by its own normalizing constant gives Eq. (D2) for each Schmidt index. Substituting k = 1 gives the comparison spectrum.",
+      "definitions": "The weight is lam to the natural power n times the square of the real cast of Nat.choose (n+k) k. The normalizer is its countable sum.",
+      "dependencies": "The spectral formula follows from Section II Eq. (3) and Appendix D Eqs. (D1)–(D2). Lean uses Nat.choose, real arithmetic and tsum.",
+      "hypotheses": "When used in the proposition, the real squeezing lies in [0,1). Under this condition the ratio test for positive lam and direct evaluation at zero give summability.",
+      "nonvacuity": "The positive zeroth term and convergence on the admissible parameter range give a finite strictly positive denominator for both spectra.",
+      "quantifiers": "The three definitions use arbitrary natural k and n and real lam. The target evaluates the definitions at k and at one, with the same lam.",
+      "scope_and_credit": "The four authors provide the reduced-state spectrum. The target works with the Schmidt index, which suffices for their eigenvalue definition of majorization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lam = 0 each spectrum sums to one by its single nonzero entry. For positive lam below one, the normalized tails are summable.",
+      "clause": "probability-normalization",
+      "conclusion": "A proof must show both normalized sequences are nonnegative and each sums to one before supplying the matrix witness.",
+      "definitions": "HasSum p 1 and HasSum q 1 require actual convergence to one. Each spectrum is formed from the binomial weights and its own normalizer.",
+      "dependencies": "Section I compares probability vectors and Appendix D provides their normalization. Mathlib HasSum expresses the requisite infinite sums.",
+      "hypotheses": "The admitted k and lam are the only outer hypotheses. The probability-vector properties occur inside the conclusion as obligations.",
+      "nonvacuity": "Every admissible spectrum has positive zeroth weight and positive finite normalizer, so normalization yields a probability vector.",
+      "quantifiers": "For both input and output, every natural index has a nonnegative entry. Each HasSum ranges over all natural indices.",
+      "scope_and_credit": "This clause preserves the paper’s probability-vector domain and makes the normalization obligations explicit for its particular spectra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The infinite identity has permissible entries at lam = 0 and maps both equal point-mass spectra to themselves.",
+      "clause": "matrix-entries",
+      "conclusion": "The Lean quantifier asserts existence of a compatible nonnegative matrix on the full infinite index set.",
+      "definitions": "D i j denotes the entry in row i and column j. Every such real entry is constrained to be nonnegative.",
+      "dependencies": "The existence and sign conditions are from Section I. Lean uses a function of two naturals to encode the real matrix.",
+      "hypotheses": "The same matrix must meet the row, column and action clauses conjunctively. All these conditions are required of the witness.",
+      "nonvacuity": "The identity example at zero squeezing shows the existential conditions have a concrete witness on the permitted boundary.",
+      "quantifiers": "A single real matrix with all natural pairs of row and column indices is existentially quantified for each admissible k and lam.",
+      "scope_and_credit": "The main state comparison permits any witness meeting Section I. The specific matrix in Appendix D is the subject of the stronger coefficient question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rows whose sum is strictly smaller than one are permitted. The identity at lam = 0 has row and column sums equal to one.",
+      "clause": "matrix-sums",
+      "conclusion": "Lean gives column sums of one and row sums at most one with convergence required in both cases, as in Section I.",
+      "definitions": "A column has sum exactly one. Each row has a convergent real sum r bounded above by one, and r here is a sum value.",
+      "dependencies": "The exact convention is stated in Section I, with the shifted-column example in Section III Eq. (12). Lean uses Mathlib HasSum.",
+      "hypotheses": "These conditions are conjuncts for the selected nonnegative D within the outer parameter range. They use countable sums.",
+      "nonvacuity": "The row upper bound and column equalities are compatible on the countably infinite index set, as witnessed by the identity.",
+      "quantifiers": "The first condition holds for every column j, summed over rows i. The second holds for every row i, summed over columns j.",
+      "scope_and_credit": "The row bound belongs to the authors’ definition of infinite-dimensional majorization and applies to every allowable witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero squeezing the action with the identity returns the same sequence, consistent with non-strict majorization.",
+      "clause": "matrix-action-and-direction",
+      "conclusion": "The action takes q^(11) to q^(kk), so the one-photon spectrum majorizes the k-photon spectrum. This is the direction of Eq. (D7).",
+      "definitions": "In the application at Target.lean line 28, p is photonPairSpectrum 1 lam and q is photonPairSpectrum k lam.",
+      "dependencies": "The source uses Section I’s q = Dp and Appendix D Eq. (D7). The formal equation uses real products and HasSum.",
+      "hypotheses": "Both inputs share lam. The matrix used in the weighted sums is the same nonnegative matrix that meets the row and column conditions.",
+      "nonvacuity": "Every i has an action equation even at indices with zero spectral weight. The HasSum formulation requires a convergent action.",
+      "quantifiers": "The action is imposed for every natural output index i, using the same D throughout and summing over every input index j.",
+      "scope_and_credit": "Van Herstraeten, Cerf, Guha and Gagatsos establish the comparison through k = 8 and conjecture it from k = 9 upward.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula for the normalized spectrum evaluates directly at lam = 0 without dividing by lam. The endpoint lam = 1 is outside the target.",
+      "clause": "zero-squeezing",
+      "conclusion": "The two resulting spectra are identical point masses and the identity matrix gives the asserted comparison for this endpoint.",
+      "definitions": "Natural exponents give lam^0 = 1, including at zero. Since choose(k,k) = 1, the zeroth weight is one and every positive-index weight vanishes.",
+      "dependencies": "The endpoint follows from Section II’s squeezing range and Eq. (D2). Lean uses ordinary natural powers on real values.",
+      "hypotheses": "The lower guard 0 ≤ lam permits equality, and the upper guard lam < 1 holds at zero. The denominator there equals one.",
+      "nonvacuity": "Taking k = 9 and lam = 0 gives a concrete admissible parameter pair with well-defined spectra and a matrix witness.",
+      "quantifiers": "For every admitted k, the endpoint lam = 0 remains in scope and the statement covers all nonnegative indices.",
+      "scope_and_credit": "The endpoint uses the original spectral definition and the non-strict relation of Section I. The general coefficient argument is independent of this endpoint evaluation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eef99f0ef1c72478c8b8e782b49e71ec37f885f5bb1db7a5c2c78e0d342422a6",
+  "repository": "lean4human/L4H-20261210-004932-95B7-VanHerstraetenEqualPhotonPairMajorization",
+  "reviewer_operation": "site-review-bA5RlzyBfb8IYGnjruEm9c6drAgN3E6I12dqzMvR8vs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract and Section V identify the entire conjectured range and the direction. Section II fixes the common squeezing parameter, Appendix D specifies both complete Schmidt spectra, and Section I fixes the probability, matrix and action conditions. The audit anchors all these obligations in the frozen README and Target, including zero squeezing. The final paragraph of Appendix D identifies the stronger coefficient claim and records the implication to the state comparison.",
+  "source_digest": "e7e4c19d7b375a25bed850b4015a70f56059cfbf7b6da07e972bc301c679a361",
+  "target_id": "proposition"
+}
