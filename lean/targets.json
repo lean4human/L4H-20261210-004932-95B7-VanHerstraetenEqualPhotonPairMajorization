@@ -24,6 +24,30 @@
           "value": "这一比较确定每个模式各添加至少九个光子所得态，相对于每个模式各添加一个光子所得态，在所有允许的压缩参数下具有主序意义上的纠缠增强。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold k = 9 is included. At zero squeezing both spectra are the point mass at Schmidt index zero, so the identity matrix witnesses the relation. The upper endpoint lam = 1 is excluded.",
+        "correspondence": {
+          "conclusion": "Both spectra must be probability sequences and a nonnegative countable matrix with column sums one and row sums at most one must send the one-photon spectrum to the k-photon spectrum.",
+          "correspondence": "The definitions photonPairWeight, photonPairNormalization and photonPairSpectrum mirror Eq. (D2). In photonPairMajorizes the first argument is the input, HasSum expresses convergence, and wishpool_target_prop specializes the arguments to one and k.",
+          "definitions": "Section II Eq. (3) gives normalized filtration and reduction, Appendix D Eq. (D2) gives the spectral series, and Section I characterizes infinite majorization by a nonnegative column-stochastic matrix.",
+          "hypotheses": "Symmetric ideal photon addition uses the same k in both modes. The comparison holds at one common real lam from zero inclusive to one exclusive, with the natural number k at least nine.",
+          "reviewer": "site-review-bA5RlzyBfb8IYGnjruEm9c6drAgN3E6I12dqzMvR8vs",
+          "scope": "The registered proposition covers the symmetric comparison to one photon per mode. The particular shifted-column matrix, the coefficient question, and the other state comparisons discussed in Section V have separate scopes.",
+          "source_statement": "The abstract and Section V of arXiv:2312.02066v2 conjecture that the one-photon-per-mode reduced spectrum majorizes the k-photon-per-mode spectrum for every k at least nine."
+        },
+        "dependencies": "The target imports Mathlib for natural binomials, real arithmetic and infinite sums. The pinned TrureTuring file is support for a mathematical implication from the stronger coefficient claim and is absent from the target imports.",
+        "domains": "Natural numbers index photons and both dimensions of the matrix. The real parameter lam varies over [0,1), and the probability and matrix entries are real numbers.",
+        "evidence": {
+          "audit_sha256": "43fc5f067d6c9de8b2048965a0c24d65e3abf0bbd0d300e75882fab85b4fd557",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eef99f0ef1c72478c8b8e782b49e71ec37f885f5bb1db7a5c2c78e0d342422a6"
+        },
+        "nonvacuity": "The admissible range includes positive values such as k = 9 and lam = 1/2. The binomial series have positive zeroth term and converge for each admitted lam, giving normalized spectra.",
+        "preparer": "site-publication-513ac4d6c05b75467b3c1930f14b67b6ae204c49",
+        "reviewer": "site-review-bA5RlzyBfb8IYGnjruEm9c6drAgN3E6I12dqzMvR8vs",
+        "source_sha256": "e7e4c19d7b375a25bed850b4015a70f56059cfbf7b6da07e972bc301c679a361",
+        "target_digest": "7d9f26513ea62514b0d36c3f73c3cfd5b43d69b093630c47c28ecd283cfae204"
+      },
       "source": {
         "authors": [
           "Zacharie Van Herstraeten",
@@ -37,7 +61,7 @@
         "revision": "513ac4d6c05b75467b3c1930f14b67b6ae204c49",
         "sha256": "e7e4c19d7b375a25bed850b4015a70f56059cfbf7b6da07e972bc301c679a361"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d9f26513ea62514b0d36c3f73c3cfd5b43d69b093630c47c28ecd283cfae204"
     }
   }
