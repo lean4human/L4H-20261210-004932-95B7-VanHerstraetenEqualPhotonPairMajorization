@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-004932-95B7-VanHerstraetenEqualPhotonPairMajorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\hat\\sigma^{k,k}_\\lambda$ be the reduced single-mode state obtained by adding $k$ photons to each mode of a two-mode squeezed vacuum, normalizing the resulting pure state and tracing out one mode. Its eigenvalue probabilities, indexed by Schmidt index $n$, are given in Appendix D by\n\n$$\nq_n^{(kk)}(\\lambda)=\\frac{\\lambda^n\\binom{n+k}{k}^2}{N_{kk}(\\lambda)},\\qquad\nN_{kk}(\\lambda)=\\sum_{n=0}^{\\infty}\\lambda^n\\binom{n+k}{k}^2.\n$$\n\nProve the conjectured majorization relation\n\n$$\n\\hat\\sigma^{k,k}_\\lambda\\prec\\hat\\sigma^{1,1}_\\lambda\n\\qquad\\text{for every integer } k\\ge9\\text{ and every }0\\le\\lambda<1.\n$$\n\nEquivalently, prove that for each such $k$ and $\\lambda$ there exists a column-stochastic matrix $D$ on the nonnegative integers satisfying\n\n$$\nq_i^{(kk)}(\\lambda)=\\sum_{j=0}^{\\infty}D_{ij}q_j^{(11)}(\\lambda)\n\\qquad(i\\in\\mathbb N).\n$$",
+          "title": "Van Herstraeten–Cerf–Guha–Gagatsos conjecture on majorization after equal photon addition to both modes",
+          "value": "The comparison establishes that symmetric addition of at least nine photons per mode enhances entanglement relative to one photon per mode in the majorization sense, uniformly over the squeezing parameter."
+        },
+        "zh": {
+          "statement": "设 $\\hat\\sigma^{k,k}_\\lambda$ 为对双模压缩真空的两个模式各添加 $k$ 个光子、将所得纯态归一化后，对其中一个模式取偏迹得到的单模约化态。附录 D 给出的本征值概率按 Schmidt 下标 $n$ 编号，为\n\n$$\nq_n^{(kk)}(\\lambda)=\\frac{\\lambda^n\\binom{n+k}{k}^2}{N_{kk}(\\lambda)},\\qquad\nN_{kk}(\\lambda)=\\sum_{n=0}^{\\infty}\\lambda^n\\binom{n+k}{k}^2.\n$$\n\n证明作者猜想的主序关系\n\n$$\n\\hat\\sigma^{k,k}_\\lambda\\prec\\hat\\sigma^{1,1}_\\lambda\n\\qquad\\text{对所有整数 } k\\ge9\\text{ 及所有 }0\\le\\lambda<1.\n$$\n\n等价地，证明对每组这样的 $k$ 与 $\\lambda$，都存在一个以非负整数为行列下标的列随机矩阵 $D$，满足\n\n$$\nq_i^{(kk)}(\\lambda)=\\sum_{j=0}^{\\infty}D_{ij}q_j^{(11)}(\\lambda)\n\\qquad(i\\in\\mathbb N).\n$$",
+          "title": "Van Herstraeten、Cerf、Guha 与 Gagatsos 的双模等量光子添加主序猜想",
+          "value": "这一比较确定每个模式各添加至少九个光子所得态，相对于每个模式各添加一个光子所得态，在所有允许的压缩参数下具有主序意义上的纠缠增强。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zacharie Van Herstraeten",
+          "Nicolas J. Cerf",
+          "Saikat Guha",
+          "Christos N. Gagatsos"
+        ],
+        "locator": "Section V, p. 11, right column, paragraph beginning “In the same spirit”, and abstract, p. 1. Appendix D, pp. 14–15, Eqs. (D1)–(D11) and final paragraph.",
+        "path": "README.md",
+        "prior_credit": "The authors prove the comparison for 2 ≤ k ≤ 8 and conjecture it for all k ≥ 9. Appendix D derives the conjectured comparison from the stronger coefficient-nonnegativity conjecture. The fixed TrureTuring declaration PhotonAddedMajorizationCoefficients.result proves existence and nonnegativity of those coefficients for every k ≥ 2. The normalization, convergence, and stochastic-matrix argument provide the mathematical deduction. A complete Lean proof of the state comparison is not supplied by that declaration.",
+        "revision": "513ac4d6c05b75467b3c1930f14b67b6ae204c49",
+        "sha256": "e7e4c19d7b375a25bed850b4015a70f56059cfbf7b6da07e972bc301c679a361"
+      },
+      "state": "preparing",
+      "target_digest": "7d9f26513ea62514b0d36c3f73c3cfd5b43d69b093630c47c28ecd283cfae204"
+    }
+  }
 }
